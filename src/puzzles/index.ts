@@ -107,17 +107,34 @@ function cyclePermutation(cycle: number, n: number): number[] {
   return perm;
 }
 
+/** Melodies in the bank at launch. Days 1..33 were published from these, so their order is frozen. */
+export const LEGACY_BANK_SIZE = 33;
+const FRESH_SEED = 1000;
+
 /**
- * Bank index for a puzzle number. Every cycle of N days plays each melody exactly once
- * in a seeded order; a cycle never opens with the melody that closed the previous one.
+ * Bank index for a puzzle number.
+ * 1. Days 1..LEGACY: the launch melodies in their original seeded order (never changes, so past days stay put).
+ * 2. Next: every melody added since launch, once each, in a seeded order.
+ * 3. After that: full-bank cycles, each melody exactly once per cycle in a seeded order.
+ * No melody ever plays two days running, including across these phase boundaries.
  */
 export function bankIndexFor(puzzleNumber: number, bankSize = PUZZLE_BANK.length): number {
   const n = Math.max(1, Math.floor(puzzleNumber)) - 1;
-  const cycle = Math.floor(n / bankSize);
-  const pos = n % bankSize;
-  const perm = cyclePermutation(cycle, bankSize);
-  if (cycle > 0 && bankSize > 1) {
-    const prevLast = cyclePermutation(cycle - 1, bankSize)[bankSize - 1];
+  const legacy = Math.min(LEGACY_BANK_SIZE, bankSize);
+  const fresh = bankSize - legacy;
+  if (n < legacy) return cyclePermutation(0, legacy)[n]!;
+  if (n < bankSize) return legacy + cyclePermutation(FRESH_SEED, fresh)[n - legacy]!;
+
+  const m = n - bankSize;
+  const cycle = Math.floor(m / bankSize);
+  const pos = m % bankSize;
+  const perm = cyclePermutation(cycle + 1, bankSize);
+  if (bankSize > 1) {
+    const prevLast = cycle > 0
+      ? cyclePermutation(cycle, bankSize)[bankSize - 1]
+      : fresh > 0
+        ? legacy + cyclePermutation(FRESH_SEED, fresh)[fresh - 1]
+        : cyclePermutation(0, legacy)[legacy - 1];
     if (perm[0] === prevLast) [perm[0], perm[1]] = [perm[1]!, perm[0]!];
   }
   return perm[pos]!;

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { BarIndex } from '../src/types';
 import {
   EPOCH_ISO, PUZZLE_BANK, bankIndexFor, buildPuzzle, dateISOForPuzzle, getDailyPuzzle, getPuzzleByNumber,
-  puzzleNumberForDate, parseBar,
+  puzzleNumberForDate, parseBar, LEGACY_BANK_SIZE, mulberry32,
 } from '../src/puzzles';
 import {
   analyzeProgression, findClashes, barNotes, isDiatonic, makeChord, parseChord, typeBySuffix, type Chord,
@@ -124,6 +124,21 @@ describe('deterministic local-date daily selector', () => {
       expect(seen.size).toBe(n);
     }
     for (let num = 1; num < n * 8; num++) expect(bankIndexFor(num)).not.toBe(bankIndexFor(num + 1));
+  });
+
+  it('keeps launch days 1..33 frozen and plays new melodies next', () => {
+    // Reference: the original cycle-0 shuffle of the 33 launch melodies.
+    const rand = mulberry32(0x5eed);
+    const perm = Array.from({ length: LEGACY_BANK_SIZE }, (_, i) => i);
+    for (let i = perm.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      [perm[i], perm[j]] = [perm[j]!, perm[i]!];
+    }
+    for (let num = 1; num <= LEGACY_BANK_SIZE; num++) expect(bankIndexFor(num)).toBe(perm[num - 1]);
+    const fresh = new Set<number>();
+    for (let num = LEGACY_BANK_SIZE + 1; num <= PUZZLE_BANK.length; num++) fresh.add(bankIndexFor(num));
+    expect(fresh.size).toBe(PUZZLE_BANK.length - LEGACY_BANK_SIZE);
+    for (const i of fresh) expect(i).toBeGreaterThanOrEqual(LEGACY_BANK_SIZE);
   });
 
   it('builds the same puzzle object for the same number (cached)', () => {
