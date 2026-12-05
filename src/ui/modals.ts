@@ -105,7 +105,7 @@ export class Modals {
     const el = this.open('modal-reveal', `
       <div class="modal-head">
         <div>
-          <div class="mono" style="font-size:11px; color:var(--accent-primary);">PUZZLE #${p.puzzleNumber} · LOCKED IN</div>
+          <div class="mono" style="font-size:11px; color:var(--accent-primary);">Puzzle #${p.puzzleNumber}, locked in</div>
           <h2 id="reveal-title" class="modal-title" style="margin:2px 0 0;">Harmonic Breakdown</h2>
         </div>
         ${closeBtn('modal-reveal')}
@@ -121,7 +121,7 @@ export class Modals {
         </div>
         <div style="text-align:right; display:flex; flex-direction:column; gap:5px; align-items:flex-end;">
           <span class="rank-pill" id="reveal-rank-pill" data-tier="${score.overallTier}">${esc(score.percentileLabel)} 🌶</span>
-          <span class="mono" style="font-size:10.5px; color:var(--text-muted); white-space:nowrap;">${esc(score.overallTier.replace('-', ' ').toUpperCase())}</span>
+          <span class="mono" style="font-size:10.5px; color:var(--text-muted); white-space:nowrap;">${esc(score.overallTier.replace('-', ' ').replace(/^./, (c) => c.toUpperCase()))}</span>
         </div>
       </div>
       <div class="meters-stack">
@@ -265,7 +265,7 @@ export class Modals {
         ${closeBtn('modal-howto')}
       </div>
       ${step(1, 'Listen &amp; Pick a Bar', `Bar ${lock} is today’s fixed <strong>Anchor</strong> chord; you fill the other three. The 4 dots on each bar are beat lights. Tap Play to loop the melody while you experiment.`)}
-      ${step(2, 'Drop Chords with 2 Taps (or Piano)', 'Pick Root + Quality for the open bars. Need training wheels? Toggle <strong>Helper</strong> for teal dots on consonant chords.')}
+      ${step(2, 'Drop Chords with 2 Taps (or Piano)', 'Pick Root + Quality for the open bars. Need training wheels? Toggle <strong>Helper</strong> for green dots on chords that fit the key.')}
       ${step(3, 'Chase Rare Harmony', 'Every legal harmony passes — rarer functional moves (tritone subs, borrowed chords) climb the Spice Tiers and unlock collectible pins.')}
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:6px;">
         <span class="tier-badge" data-tier="radio-safe" style="padding:6px 8px;">● Radio Safe (0–49)</span>
@@ -417,8 +417,8 @@ export class Modals {
         </div>
         <button class="hw-btn" type="button" id="btn-settings-midi"${canExport ? '' : ' disabled'}>${ICONS.download} .mid</button>
       </div>` +
-      row('theme', 'Daylight Theme (Light)', 'Warm studio newsprint vs Midnight obsidian', s.theme === 'light') +
-      row('helper', 'Consonant Helper Dots', 'Show teal LEDs on diatonic chord &amp; piano options', s.consonantHelper) +
+      row('theme', 'Light theme', 'Pale green paper instead of bottle green', s.theme === 'light') +
+      row('helper', 'Helper dots', 'Show green dots on chords and piano keys that fit the key', s.consonantHelper) +
       row('muted', 'Muted Mode', audioStatus, s.isMuted) +
       row('motion', 'Reduced Motion', 'Disables shake, pulse &amp; sweeping playhead beam', s.reducedMotion) +
       `<p class="settings-credit">Piano, Rhodes, vibes &amp; flute samples: Fluid R3 GM SoundFont by Frank Wen,

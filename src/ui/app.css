@@ -483,14 +483,15 @@ button.trophy-cell {
    Reharm Daily bridge (ReharmLab-Dailys/design/bridge-spec.md §2)
    ========================================================================= */
 [data-theme="dark"] {
-  --bridge-bg: #16181D;
-  --bridge-surface: #191B20;
-  --bridge-elevated: #22252C;
-  --bridge-border: #2B2F3A;
-  --bridge-text: #F4F1EA;
-  --bridge-muted: #B2B6C2;
-  --bridge-accent: #E8A849;
-  --bridge-accent-ink: #14120E;
+  /* v2: the strip follows Reharm's own tokens (was the shared Daily-family greys + amber) */
+  --bridge-bg: var(--bg-well);
+  --bridge-surface: var(--bg-surface);
+  --bridge-elevated: var(--bg-elevated);
+  --bridge-border: var(--border-subtle);
+  --bridge-text: var(--text-primary);
+  --bridge-muted: var(--text-secondary);
+  --bridge-accent: var(--accent-primary);
+  --bridge-accent-ink: var(--accent-primary-ink);
 }
 
 [data-theme="light"] {
@@ -733,3 +734,100 @@ button.trophy-cell {
   font-weight: 700;
   white-space: nowrap;
 }
+
+/* ============================================================================
+   v2 "Pressing plant" layer (see ../../DESIGN.md). Token-only; keep last.
+   Flat ink on bottle green: no grain, no glow, no tracked all-caps labels,
+   rectangles for hardware, pills only for "choose one" chips.
+   ========================================================================== */
+body::before { display: none; }
+
+/* Archivo does both jobs: wide and heavy for the name, narrow for data */
+.brand-wordmark {
+  font-size: 19px;
+  font-weight: 850;
+  font-stretch: 108%;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+.mono,
+.slot-chord,
+.slot-empty-label,
+.slot-voicing-notes,
+.puzzle-pill,
+.bpm-readout,
+.tier-badge,
+.compare-row .chord-cell,
+.piano-chord-guess,
+.piano-notes-list,
+.reveal-strip .mono {
+  font-stretch: 88%;
+  font-variant-numeric: tabular-nums;
+}
+.slot-chord { font-size: 19px; font-weight: 750; letter-spacing: -0.015em; }
+@media (min-width: 768px) { .slot-chord { font-size: 26px; } }
+
+/* Labels: sentence case, plain weight, no tracking */
+.slot-bar-num,
+.palette-section-label,
+.style-strip-label,
+.compare-head,
+.daily-next-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Bar slots are the hero object: flat blocks, selection is a heavy vermilion frame */
+.bar-slot { border-radius: var(--radius-sm); box-shadow: none; }
+.bar-slot[data-slot-state="legal"] { background: var(--bg-elevated); border-color: var(--border-strong); }
+.bar-slot.is-selected,
+.bar-slot.is-selected[data-slot-state="empty"],
+.bar-slot.is-selected[data-slot-state="legal"] {
+  border: 2px solid var(--accent-primary);
+  box-shadow: 3px 3px 0 var(--accent-primary);
+}
+.bar-slot[data-slot-state="queued"] { animation: none; }
+
+/* Buttons: flat keys with a hard lip; primary is a bone slab with a vermilion offset */
+.hw-btn, .icon-btn, .seg-btn, .keycap-btn, .mini-btn { border-radius: var(--radius-sm); box-shadow: var(--shadow-keycap); }
+.cta-primary, .gate-power-btn {
+  border-radius: var(--radius-sm);
+  background: var(--accent-primary-solid-bg);
+  color: var(--accent-primary-solid-ink);
+  font-weight: 800;
+  box-shadow: 4px 4px 0 var(--accent-primary);
+}
+.cta-primary:active:not(:disabled), .gate-power-btn:active { box-shadow: 1px 1px 0 var(--accent-primary); transform: translate(3px, 3px); }
+.cta-primary:disabled { background: var(--bg-elevated); color: var(--text-muted); box-shadow: none; }
+.gate-power-btn { letter-spacing: 0; text-transform: none; }
+
+/* Modals: one hard print shadow instead of a blur */
+.modal-card { border-radius: var(--radius-lg); box-shadow: var(--shadow-panel); border: 1px solid var(--border-strong); }
+.puzzle-pill { text-transform: none; letter-spacing: 0; }
+.daily-next-cta {
+  border-radius: var(--radius-sm);
+  background: var(--accent-primary-solid-bg);
+  color: var(--accent-primary-solid-ink);
+  box-shadow: 3px 3px 0 var(--accent-primary);
+}
+.daily-next-card { border-radius: var(--radius-md); }
+/* Selected segment = bone slab, so the choice reads at a glance */
+.seg-btn[aria-selected="true"],
+.seg-btn[aria-checked="true"],
+.seg-btn.is-active {
+  background: var(--accent-primary-solid-bg);
+  color: var(--accent-primary-solid-ink);
+  box-shadow: none;
+}
+/* Gate lockup: mark image + live wordmark (an SVG in <img> cannot use web fonts) */
+.gate-logo-dark-fix { display: flex; align-items: center; justify-content: center; gap: 10px; }
+[data-theme="light"] .gate-logo-dark-fix { background: none; padding: 0; }
+.gate-logo-img { height: 40px; width: 40px; border-radius: var(--radius-xs); }
+.gate-wordmark { font-size: 26px; }
+/* Full-width slabs: leave room so the offset shadow is not clipped at the edge */
+.receiver-card .cta-primary, .reveal-actions .cta-primary { margin-right: 4px; margin-bottom: 4px; }
+.daily-next-eyebrow { font-family: var(--font-sans); }
+.brand-mark { border-radius: var(--radius-xs); }
