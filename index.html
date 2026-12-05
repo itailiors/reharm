@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#111215" />
+  <meta name="theme-color" content="#0D1F1B" />
   <meta name="description" content="REHARM — one daily 4-bar melody. Craft the rarest chord progression underneath and share a playable link." />
   <title>REHARM — Daily Reharmonization Studio</title>
   <meta property="og:title" content="REHARM — Daily Reharmonization Studio" />
@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
   <noscript>
@@ -109,14 +109,14 @@
         <div id="panel-palette" class="drawer-panel">
           <div>
             <div class="palette-section-label">
-              <span>1 · Root Note</span>
-              <span id="helper-legend-note" style="color:var(--tier-safe-fg);">● Teal = Consonant Helper</span>
+              <span>Root</span>
+              <span id="helper-legend-note" style="color:var(--tier-safe-fg);">● Green dot: fits the key</span>
             </div>
             <div class="roots-grid" id="roots-grid"></div>
           </div>
           <div>
             <div class="palette-section-label">
-              <span>2 · Chord Quality</span>
+              <span>Quality</span>
               <span class="mono" id="palette-preview-chord"></span>
             </div>
             <div class="qualities-grid" id="qualities-grid"></div>
@@ -153,14 +153,15 @@
   <div class="modal-backdrop gate-backdrop" id="modal-gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-title">
     <div class="modal-card gate-card">
       <div class="gate-logo-dark-fix">
-        <img class="gate-logo-img" id="gate-logo" alt="REHARM" />
+        <img class="gate-logo-img" id="gate-logo" alt="" width="40" height="40" />
+        <span class="brand-wordmark gate-wordmark">REHARM</span>
       </div>
       <span class="puzzle-pill" id="gate-edition"></span>
       <h1 id="gate-title" class="display" style="margin:0; font-size:22px; line-height:1.2;">Four bars. One melody.<br />Build the rarest mix.</h1>
       <p style="margin:0; font-size:13px; color:var(--text-secondary);">One daily 4-bar melody. Craft the rarest progression underneath.</p>
       <button class="gate-power-btn" id="btn-power-studio" type="button">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-        TAP TO POWER STUDIO
+        Tap to start the studio
       </button>
       <div class="gate-ios-hint">Routes warm Rhodes synth to media audio — works even on silent switch</div>
       <button class="ghost-link" id="btn-continue-muted" type="button">Continue visually (muted)</button>

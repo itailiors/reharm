@@ -1,7 +1,7 @@
 /* ============================================================================
-   REHARM — Production Design Tokens (CSS Custom Properties)
-   Aesthetic: Tactile Studio Hardware x NYT Games Daily Restraint
-   Source of truth synchronized with design/tokens.json
+   REHARM — Design Tokens v2 "Pressing plant" (see ../DESIGN.md)
+   Bottle-green stock, bone ink, one vermilion signal. Flat: no glow, no bevel.
+   (tokens.json and brand-bible.md still describe v1 until this direction is approved.)
    ============================================================================ */
 
 :root,
@@ -9,215 +9,206 @@
   color-scheme: dark;
 
   /* Surfaces */
-  --bg-canvas: #111215;
-  --bg-surface: #191B20;
-  --bg-elevated: #22252C;
-  --bg-well: #0C0D10;
-  --bg-hover: #2A2E37;
-  --bg-backdrop: rgba(9, 10, 13, 0.78);
+  --bg-canvas: #0D1F1B;
+  --bg-surface: #132A25;
+  --bg-elevated: #1B3731;
+  --bg-well: #08130F;
+  --bg-hover: #234640;
+  --bg-backdrop: rgba(5, 12, 10, 0.82);
 
-  /* Borders & Hardware Shading */
-  --border-subtle: #2B2F3A;
-  --border-strong: #3E4454;
-  --key-highlight: rgba(255, 255, 255, 0.06);
-  --key-lip: rgba(0, 0, 0, 0.48);
+  /* Borders */
+  --border-subtle: #264840;
+  --border-strong: #4A7468;
+  --key-highlight: rgba(0, 0, 0, 0);
+  --key-lip: rgba(0, 0, 0, 0.42);
 
-  /* Typography Ink */
-  --text-primary: #F4F1EA;
-  --text-secondary: #B2B6C2;
-  --text-muted: #8D93A3;
+  /* Ink */
+  --text-primary: #F0EADB;
+  --text-secondary: #BCC8BF;
+  --text-muted: #8FA699;
 
-  /* Hardware Accents */
-  --accent-primary: #E8A849;
-  --accent-primary-hover: #F2BA63;
-  --accent-primary-ink: #14120E;
-  --accent-primary-soft: rgba(232, 168, 73, 0.14);
-  --accent-primary-solid-bg: #E8A849;
-  --accent-primary-solid-ink: #14120E;
-  --accent-brass: #D8AD66;
-  --accent-brass-border: #8A6C3B;
-  --accent-brass-bg: #1C1A16;
+  /* Signal (vermilion) and primary button (bone) */
+  --accent-primary: #FF5A36;
+  --accent-primary-hover: #FF7452;
+  --accent-primary-ink: #1A0A05;
+  --accent-primary-soft: rgba(255, 90, 54, 0.16);
+  --accent-primary-solid-bg: #F0EADB;
+  --accent-primary-solid-ink: #0D1F1B;
+  --accent-brass: #E9C46A;
+  --accent-brass-border: #86733A;
+  --accent-brass-bg: #1A2A1E;
 
-  /* Harmonic Spice Tiers */
-  --tier-safe-fg: #5EC2B7;
-  --tier-safe-bg: rgba(94, 194, 183, 0.14);
-  --tier-safe-border: rgba(94, 194, 183, 0.42);
-  --tier-safe-solid-ink: #0C1A19;
+  /* Spice tiers: colour + shape glyph, never colour alone */
+  --tier-safe-fg: #8FD6AE;
+  --tier-safe-bg: rgba(143, 214, 174, 0.13);
+  --tier-safe-border: rgba(143, 214, 174, 0.45);
+  --tier-safe-solid-ink: #08150F;
 
-  --tier-jazz-fg: #E8B24A;
-  --tier-jazz-bg: rgba(232, 178, 74, 0.14);
-  --tier-jazz-border: rgba(232, 178, 74, 0.45);
+  --tier-jazz-fg: #F2C14E;
+  --tier-jazz-bg: rgba(242, 193, 78, 0.14);
+  --tier-jazz-border: rgba(242, 193, 78, 0.48);
   --tier-jazz-solid-ink: #1A1306;
 
-  --tier-modal-fg: #C084FC;
-  --tier-modal-bg: rgba(192, 132, 252, 0.15);
-  --tier-modal-border: rgba(192, 132, 252, 0.45);
-  --tier-modal-solid-ink: #180B26;
+  --tier-modal-fg: #A9B8FF;
+  --tier-modal-bg: rgba(169, 184, 255, 0.15);
+  --tier-modal-border: rgba(169, 184, 255, 0.48);
+  --tier-modal-solid-ink: #0B1033;
 
-  --tier-deep-fg: #FF7A5C;
-  --tier-deep-bg: rgba(255, 107, 74, 0.16);
-  --tier-deep-border: rgba(255, 107, 74, 0.48);
-  --tier-deep-solid-ink: #1E0804;
+  --tier-deep-fg: #FF7AA8;
+  --tier-deep-bg: rgba(255, 122, 168, 0.15);
+  --tier-deep-border: rgba(255, 122, 168, 0.5);
+  --tier-deep-solid-ink: #2A0714;
 
-  /* Semantic States */
-  --state-legal-fg: #4ADE80;
-  --state-legal-bg: rgba(74, 222, 128, 0.14);
-  --state-legal-border: rgba(74, 222, 128, 0.45);
+  /* Semantic states */
+  --state-legal-fg: #8FE0A8;
+  --state-legal-bg: rgba(143, 224, 168, 0.14);
+  --state-legal-border: rgba(143, 224, 168, 0.5);
 
-  --state-queued-fg: #E8A849;
-  --state-queued-bg: rgba(232, 168, 73, 0.18);
-  --state-queued-border: #E8A849;
+  --state-queued-fg: #FF7452;
+  --state-queued-bg: rgba(255, 90, 54, 0.16);
+  --state-queued-border: #FF5A36;
 
-  --state-clash-fg: #FCA5A5;
-  --state-clash-bg: #2E1618;
-  --state-clash-border: #F87171;
+  --state-clash-fg: #FFB9A8;
+  --state-clash-bg: #34160F;
+  --state-clash-border: #FF6A4D;
 
-  --helper-dot: #5EC2B7;
-  --helper-glow: rgba(94, 194, 183, 0.45);
+  --helper-dot: #8FD6AE;
+  --helper-glow: rgba(143, 214, 174, 0);
 
-  /* Tactile Piano Keys */
-  --piano-white-bg: #ECE8DF;
-  --piano-white-pressed: #F7F4EE;
-  --piano-white-ink: #191B20;
-  --piano-black-bg: #1F222A;
-  --piano-black-pressed: #2B2F3A;
-  --piano-black-ink: #D4D7E0;
-  --piano-active-bg: #E8A849;
-  --piano-active-ink: #14120E;
+  /* Piano keys */
+  --piano-white-bg: #EFE9DA;
+  --piano-white-pressed: #FFFBEF;
+  --piano-white-ink: #0D1F1B;
+  --piano-black-bg: #1B3731;
+  --piano-black-pressed: #2B5148;
+  --piano-black-ink: #D7E0D8;
+  --piano-active-bg: #FF5A36;
+  --piano-active-ink: #1A0A05;
 
-  /* OLED Timeline Playhead & Pills */
-  --playhead-line: #E8A849;
-  --playhead-glow: rgba(232, 168, 73, 0.50);
-  --pill-idle: #343947;
-  --pill-active: #E8A849;
-  --pill-held: #F4F1EA;
+  /* Timeline */
+  --playhead-line: #FF5A36;
+  --playhead-glow: rgba(255, 90, 54, 0);
+  --pill-idle: #35584F;
+  --pill-active: #FF5A36;
+  --pill-held: #F0EADB;
 
-  /* Shadows & Elevations */
-  --shadow-keycap: inset 0 1px 0 var(--key-highlight), 0 2px 0 var(--key-lip);
-  --shadow-keycap-pressed: inset 0 2px 4px rgba(0, 0, 0, 0.25);
-  --shadow-well: inset 0 2px 6px rgba(0, 0, 0, 0.55);
-  --shadow-panel: 0 16px 40px rgba(0, 0, 0, 0.45);
-  --glow-amber: 0 0 18px rgba(232, 168, 73, 0.26);
-  --glow-brass: 0 0 14px rgba(216, 173, 102, 0.20);
+  /* Depth: flat lip + hard offset print shadow, no blur, no glow */
+  --shadow-keycap: 0 2px 0 var(--key-lip);
+  --shadow-keycap-pressed: inset 0 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-well: inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+  --shadow-panel: 6px 6px 0 rgba(0, 0, 0, 0.4);
+  --glow-amber: 0 0 0 transparent;
+  --glow-brass: 0 0 0 transparent;
 }
 
 [data-theme="light"] {
   color-scheme: light;
 
-  /* Surfaces */
-  --bg-canvas: #F4F1EA;
-  --bg-surface: #FFFFFF;
-  --bg-elevated: #EAE5DB;
-  --bg-well: #E5E0D5;
-  --bg-hover: #DFD9CC;
-  --bg-backdrop: rgba(24, 25, 29, 0.54);
+  --bg-canvas: #DDE8DC;
+  --bg-surface: #F3F7F0;
+  --bg-elevated: #CFDDCF;
+  --bg-well: #C3D4C5;
+  --bg-hover: #BFD0C1;
+  --bg-backdrop: rgba(13, 31, 27, 0.6);
 
-  /* Borders & Hardware Shading */
-  --border-subtle: #D6D0C4;
-  --border-strong: #B3ABA0;
-  --key-highlight: rgba(255, 255, 255, 0.72);
-  --key-lip: rgba(24, 25, 29, 0.16);
+  --border-subtle: #A9BFAE;
+  --border-strong: #6F8F7B;
+  --key-highlight: rgba(255, 255, 255, 0);
+  --key-lip: rgba(13, 31, 27, 0.22);
 
-  /* Typography Ink */
-  --text-primary: #18191D;
-  --text-secondary: #4B4E59;
-  --text-muted: #5C606D;
+  --text-primary: #0D1F1B;
+  --text-secondary: #33473F;
+  --text-muted: #4A6157;
 
-  /* Hardware Accents */
-  --accent-primary: #9F5807;
-  --accent-primary-hover: #874905;
+  --accent-primary: #C23A19;
+  --accent-primary-hover: #A82F12;
   --accent-primary-ink: #FFFFFF;
-  --accent-primary-soft: rgba(159, 88, 7, 0.12);
-  --accent-primary-solid-bg: #E8A849;
-  --accent-primary-solid-ink: #18191D;
-  --accent-brass: #7E5716;
-  --accent-brass-border: #C49A52;
-  --accent-brass-bg: #FAF3E3;
+  --accent-primary-soft: rgba(194, 58, 25, 0.12);
+  --accent-primary-solid-bg: #0D1F1B;
+  --accent-primary-solid-ink: #F0EADB;
+  --accent-brass: #6B5410;
+  --accent-brass-border: #B79A47;
+  --accent-brass-bg: #F6EDCB;
 
-  /* Harmonic Spice Tiers */
-  --tier-safe-fg: #0B5D56;
-  --tier-safe-bg: rgba(11, 93, 86, 0.10);
-  --tier-safe-border: rgba(11, 93, 86, 0.35);
+  --tier-safe-fg: #0B5C3A;
+  --tier-safe-bg: rgba(11, 92, 58, 0.1);
+  --tier-safe-border: rgba(11, 92, 58, 0.38);
   --tier-safe-solid-ink: #FFFFFF;
 
-  --tier-jazz-fg: #7D4704;
-  --tier-jazz-bg: rgba(125, 71, 4, 0.10);
-  --tier-jazz-border: rgba(125, 71, 4, 0.35);
+  --tier-jazz-fg: #7A4F00;
+  --tier-jazz-bg: rgba(122, 79, 0, 0.1);
+  --tier-jazz-border: rgba(122, 79, 0, 0.38);
   --tier-jazz-solid-ink: #FFFFFF;
 
-  --tier-modal-fg: #7E22CE;
-  --tier-modal-bg: rgba(126, 34, 206, 0.10);
-  --tier-modal-border: rgba(126, 34, 206, 0.32);
+  --tier-modal-fg: #3B4BB8;
+  --tier-modal-bg: rgba(59, 75, 184, 0.1);
+  --tier-modal-border: rgba(59, 75, 184, 0.36);
   --tier-modal-solid-ink: #FFFFFF;
 
-  --tier-deep-fg: #A8270D;
-  --tier-deep-bg: rgba(168, 39, 13, 0.10);
-  --tier-deep-border: rgba(168, 39, 13, 0.35);
+  --tier-deep-fg: #B3154F;
+  --tier-deep-bg: rgba(179, 21, 79, 0.09);
+  --tier-deep-border: rgba(179, 21, 79, 0.36);
   --tier-deep-solid-ink: #FFFFFF;
 
-  /* Semantic States */
-  --state-legal-fg: #116330;
-  --state-legal-bg: rgba(17, 99, 48, 0.10);
-  --state-legal-border: rgba(17, 99, 48, 0.38);
+  --state-legal-fg: #0E5E2E;
+  --state-legal-bg: rgba(14, 94, 46, 0.1);
+  --state-legal-border: rgba(14, 94, 46, 0.4);
 
-  --state-queued-fg: #824505;
-  --state-queued-bg: rgba(232, 168, 73, 0.22);
-  --state-queued-border: #A85E08;
+  --state-queued-fg: #A82F12;
+  --state-queued-bg: rgba(194, 58, 25, 0.14);
+  --state-queued-border: #C23A19;
 
-  --state-clash-fg: #B91C1C;
-  --state-clash-bg: #FEE2E2;
-  --state-clash-border: #DC2626;
+  --state-clash-fg: #A32515;
+  --state-clash-bg: #FBE3DC;
+  --state-clash-border: #C23A19;
 
-  --helper-dot: #0B5D56;
-  --helper-glow: rgba(11, 93, 86, 0.35);
+  --helper-dot: #0B5C3A;
+  --helper-glow: rgba(11, 92, 58, 0);
 
-  /* Tactile Piano Keys */
   --piano-white-bg: #FFFFFF;
-  --piano-white-pressed: #F4F1EA;
-  --piano-white-ink: #18191D;
-  --piano-black-bg: #242730;
-  --piano-black-pressed: #363A47;
-  --piano-black-ink: #F4F1EA;
-  --piano-active-bg: #E8A849;
-  --piano-active-ink: #18191D;
+  --piano-white-pressed: #EAF0E8;
+  --piano-white-ink: #0D1F1B;
+  --piano-black-bg: #17302A;
+  --piano-black-pressed: #2B5148;
+  --piano-black-ink: #F0EADB;
+  --piano-active-bg: #C23A19;
+  --piano-active-ink: #FFFFFF;
 
-  /* OLED Timeline Playhead & Pills */
-  --playhead-line: #A85E08;
-  --playhead-glow: rgba(168, 94, 8, 0.35);
-  --pill-idle: #B9B2A4;
-  --pill-active: #A85E08;
-  --pill-held: #18191D;
+  --playhead-line: #C23A19;
+  --playhead-glow: rgba(194, 58, 25, 0);
+  --pill-idle: #9DB5A3;
+  --pill-active: #C23A19;
+  --pill-held: #0D1F1B;
 
-  /* Shadows & Elevations */
-  --shadow-keycap: inset 0 1px 0 var(--key-highlight), 0 2px 0 var(--key-lip);
-  --shadow-keycap-pressed: inset 0 2px 4px rgba(24, 25, 29, 0.16);
-  --shadow-well: inset 0 2px 5px rgba(24, 25, 29, 0.12);
-  --shadow-panel: 0 16px 40px rgba(24, 25, 29, 0.16);
-  --glow-amber: 0 0 16px rgba(184, 107, 10, 0.18);
-  --glow-brass: 0 0 12px rgba(126, 87, 22, 0.15);
+  --shadow-keycap: 0 2px 0 var(--key-lip);
+  --shadow-keycap-pressed: inset 0 2px 0 rgba(13, 31, 27, 0.2);
+  --shadow-well: inset 0 0 0 1px rgba(13, 31, 27, 0.12);
+  --shadow-panel: 6px 6px 0 rgba(13, 31, 27, 0.22);
+  --glow-amber: 0 0 0 transparent;
+  --glow-brass: 0 0 0 transparent;
 }
 
 /* ============================================================================
-   Theme-Invariant Foundations: Typography, Spacing, Radii, Layers, Motion
+   Theme-invariant foundations
    ============================================================================ */
 :root {
-  /* Fonts */
-  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  /* Fonts: Archivo carries display AND data (chords, BPM, scores) at different widths */
+  --font-display: 'Archivo', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Archivo', system-ui, -apple-system, sans-serif;
 
-  /* Type Scale */
-  --text-xs: 0.6875rem;      /* 11px */
-  --text-sm: 0.75rem;        /* 12px */
-  --text-base: 0.875rem;     /* 14px */
-  --text-md: 1rem;           /* 16px */
-  --text-lg: 1.125rem;       /* 18px */
-  --text-xl: 1.375rem;       /* 22px */
-  --text-display-md: 1.75rem;/* 28px */
-  --text-display-lg: 2.25rem;/* 36px */
-  --text-display-xl: 3.5rem; /* 56px */
+  /* Type scale */
+  --text-xs: 0.75rem;        /* 12px */
+  --text-sm: 0.8125rem;      /* 13px */
+  --text-base: 0.9375rem;    /* 15px */
+  --text-md: 1.0625rem;      /* 17px */
+  --text-lg: 1.1875rem;      /* 19px */
+  --text-xl: 1.5rem;         /* 24px */
+  --text-display-md: 1.875rem;
+  --text-display-lg: 2.5rem;
+  --text-display-xl: 3.75rem;
 
-  /* Spacing Scale */
+  /* Spacing */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -230,15 +221,15 @@
   --space-16: 64px;
   --touch-min: 44px;
 
-  /* Radii */
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
+  /* Radii: rectangles for hardware, pill only for chips/tags */
+  --radius-xs: 2px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
   --radius-pill: 9999px;
 
-  /* Z-Index Layers */
+  /* Z-index layers */
   --z-base: 0;
   --z-timeline: 10;
   --z-playhead: 15;
@@ -249,12 +240,12 @@
   --z-gate: 60;
   --z-toast: 80;
 
-  /* Breakpoints (Reference) */
+  /* Breakpoints (reference) */
   --bp-mobile: 390px;
   --bp-tablet: 768px;
   --bp-desktop: 1280px;
 
-  /* Motion Durations */
+  /* Motion */
   --dur-instant: 80ms;
   --dur-fast: 140ms;
   --dur-normal: 240ms;
@@ -262,7 +253,6 @@
   --dur-ceremony: 900ms;
   --dur-pulse-beat: 1250ms;
 
-  /* Motion Easings */
   --ease-snap: cubic-bezier(0.2, 0.9, 0.3, 1);
   --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);

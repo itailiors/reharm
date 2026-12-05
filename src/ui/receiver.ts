@@ -145,7 +145,7 @@ export class Receiver {
     root.innerHTML = `
       <div class="receiver-header">
         <div class="receiver-meta">
-          <div class="mono" style="font-size:11px; color:var(--accent-primary);">SHARED PLAYABLE LINK · PUZZLE #${puzzle.puzzleNumber}${isToday ? ' · TODAY' : ''}</div>
+          <div class="mono" style="font-size:11px; color:var(--accent-primary);">Shared mix for puzzle #${puzzle.puzzleNumber}${isToday ? ' (today)' : ''}</div>
           <h1 class="receiver-title" style="margin:2px 0 0;">${esc(this.possessive)} Mix · Puzzle #${puzzle.puzzleNumber}</h1>
         </div>
         <span class="rank-pill" data-tier="${friend.score.overallTier}">${friend.score.total}/100 · ${esc(friend.score.percentileLabel)}</span>
@@ -155,7 +155,7 @@ export class Receiver {
         ${hasCompare ? `<div class="segmented-switch" role="tablist" aria-label="Receiver mode">
             <button class="seg-btn" type="button" data-mode="unplayed" aria-selected="${s.mode === 'unplayed'}">Spoiler-Safe</button>
             <button class="seg-btn" type="button" data-mode="compare" aria-selected="${s.mode === 'compare'}">A/B Compare</button>
-          </div>` : `<span class="mono" style="font-size:11px; color:var(--text-muted);">${esc(puzzle.keyLabel.toUpperCase())} · ${puzzle.bpm} BPM</span>`}
+          </div>` : `<span class="mono" style="font-size:11px; color:var(--text-muted);">${esc(puzzle.keyLabel)}, ${puzzle.bpm} BPM</span>`}
         ${s.mode === 'unplayed' ? `<button class="mini-btn" type="button" id="rec-peek-btn" aria-pressed="${s.peek}">${s.peek ? 'Hide chords' : 'Tap to peek chords'}</button>` : ''}
       </div>
       ${s.mode === 'compare' && mine ? this.abSwitch(friend.score.total, mine.score.total) : ''}
@@ -223,7 +223,7 @@ export class Receiver {
       const tier = s.friend.score.barTiers[i]!;
       const show = locked || s.peek;
       return `<div class="bar-slot"${locked ? ' data-slot-state="locked"' : ''} data-bar="${i}">
-        <div class="slot-top"><span class="slot-bar-num">${locked ? 'ANCHOR' : `BAR ${i + 1}`}</span>${locked ? `<span class="slot-lock-badge">${LOCK_SVG}</span>` : '<span class="beat-leds" aria-hidden="true" title="Beat lights: the bar\'s 4 beats, lit as it plays">' + '<span class="beat-led"></span>'.repeat(4) + '</span>'}</div>
+        <div class="slot-top"><span class="slot-bar-num">${locked ? 'Anchor' : `Bar ${i + 1}`}</span>${locked ? `<span class="slot-lock-badge">${LOCK_SVG}</span>` : '<span class="beat-leds" aria-hidden="true" title="Beat lights: the bar\'s 4 beats, lit as it plays">' + '<span class="beat-led"></span>'.repeat(4) + '</span>'}</div>
         <div class="slot-center">${show ? `<span class="slot-chord">${esc(c.symbol)}</span>` : `<span class="spoiler-shutter">🔒 Hidden</span>`}</div>
         <div class="slot-bottom"><span class="tier-badge" data-tier="${tier}">${locked ? '🔒 Anchor' : TIER_LABEL[tier]}</span></div>
       </div>`;
@@ -237,7 +237,7 @@ export class Receiver {
       <div class="compare-head"><span>Bar</span><span>${esc(this.name)}</span><span>You</span></div>
       ${BAR_INDICES.map((i) => `
         <div class="compare-row bar-slot-row" data-bar="${i}">
-          <span class="mono" style="font-size:11px; color:var(--text-muted);">BAR ${i + 1}</span>
+          <span class="mono" style="font-size:11px; color:var(--text-muted);">Bar ${i + 1}</span>
           <div class="chord-cell"><span class="mono">${esc(s.friend.chords[i]!.symbol)}</span><span class="tier-badge" data-tier="${s.friend.score.barTiers[i]}">${TIER_LABEL[s.friend.score.barTiers[i]!].split(' ')[0]}</span></div>
           <div class="chord-cell"><span class="mono">${esc(mine.chords[i]!.symbol)}</span><span class="tier-badge" data-tier="${mine.score.barTiers[i]}">${TIER_LABEL[mine.score.barTiers[i]!].split(' ')[0]}</span></div>
         </div>`).join('')}

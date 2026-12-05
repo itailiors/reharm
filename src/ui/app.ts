@@ -53,7 +53,7 @@ const BLACK_KEYS = [
 const LOCK_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
 
 export const shortKey = (p: DailyPuzzle): string =>
-  `${p.tonic ?? p.keyLabel.split(' ')[0]} ${p.mode === 'minor' ? 'MIN' : 'MAJ'}`;
+  `${p.tonic ?? p.keyLabel.split(' ')[0]} ${p.mode === 'minor' ? 'minor' : 'major'}`;
 
 const TENSION_NAME: Record<number, string> = { 1: 'b9', 2: '9', 3: '#9', 5: '11', 6: '#11', 8: 'b13', 9: '13' };
 
@@ -200,7 +200,7 @@ export class ReharmApp implements ReharmVisualHooks {
   }
 
   showGate(): void {
-    $('#gate-edition').innerHTML = `<strong>PUZZLE #${this.puzzle.puzzleNumber}</strong> · ${esc(this.puzzle.keyLabel.toUpperCase())} · ${this.puzzle.bpm} BPM`;
+    $('#gate-edition').innerHTML = `<strong>Puzzle #${this.puzzle.puzzleNumber}</strong> ${esc(this.puzzle.keyLabel)}, ${this.puzzle.bpm} BPM`;
     if (this.engine.status === 'ready') {
       this.afterGate();
       return;
@@ -705,8 +705,8 @@ export class ReharmApp implements ReharmVisualHooks {
     const p = this.puzzle;
     const pill = $<HTMLButtonElement>('#puzzle-pill');
     pill.innerHTML = this.solved
-      ? `<strong>#${p.puzzleNumber}</strong> · <span class="solved-score">✓ ${this.solved.total}</span> <span class="hide-xs">· ${esc(shortKey(p))} · ${p.bpm} BPM</span>`
-      : `<strong>#${p.puzzleNumber}</strong> · ${esc(shortKey(p))} <span class="hide-xs">· ${p.bpm} BPM</span>`;
+      ? `<strong>#${p.puzzleNumber}</strong> <span class="solved-score">✓ ${this.solved.total}</span> <span class="hide-xs">${esc(shortKey(p))}, ${p.bpm} BPM</span>`
+      : `<strong>#${p.puzzleNumber}</strong> ${esc(shortKey(p))} <span class="hide-xs">${p.bpm} BPM</span>`;
     pill.disabled = !this.solved;
     pill.classList.toggle('is-solved', Boolean(this.solved));
     pill.title = this.solved ? 'Share today’s mix' : `Puzzle #${p.puzzleNumber}`;
@@ -738,10 +738,10 @@ export class ReharmApp implements ReharmVisualHooks {
       : `<span class="slot-empty-label">+ Chord</span>`;
     let bottom = '';
     if (b.state === 'queued') bottom = `<span class="tier-badge" data-tier="queued">NEXT BAR</span>`;
-    else if (b.state === 'clash') bottom = `<span class="tier-badge" data-tier="clash">⚠ CLASH</span>`;
+    else if (b.state === 'clash') bottom = `<span class="tier-badge" data-tier="clash">⚠ Clash</span>`;
     else if (locked && b.tier) bottom = `<span class="tier-badge" data-tier="${b.tier}">${TIER_LABEL[b.tier].split(' ')[0]} Anchor</span>`;
     else if (b.tier && b.state === 'legal') bottom = `<span class="tier-badge" data-tier="${b.tier}" title="${esc(b.deviceLabel ? `${b.deviceLabel}${b.devicePlain ? ` (${b.devicePlain})` : ''}` : '')}">${TIER_LABEL[b.tier]}</span>`;
-    const label = locked ? 'ANCHOR' : `BAR ${i + 1}`;
+    const label = locked ? 'Anchor' : `Bar ${i + 1}`;
     const aria = `Bar ${i + 1}: ${shown ? shown.symbol : 'empty'}${b.state === 'clash' ? ', clashing' : ''}${locked ? ', anchored' : ''}`;
     return `<button type="button" class="bar-slot${selected ? ' is-selected' : ''}" role="tab" aria-selected="${selected}" aria-label="${esc(aria)}"
       data-bar="${i}" data-slot-state="${b.state}"${locked || this.solved ? ' aria-disabled="true"' : ''}>
@@ -806,7 +806,7 @@ export class ReharmApp implements ReharmVisualHooks {
     $('#input-drawer').dataset.helper = String(this.settings.consonantHelper);
     $('#editing-badge').innerHTML = this.solved
       ? 'Mix <strong style="color:var(--accent-primary)">LOCKED</strong>'
-      : `Editing <strong style="color:var(--accent-primary)">BAR ${this.selectedBar + 1}</strong>`;
+      : `Editing <strong style="color:var(--accent-primary)">Bar ${this.selectedBar + 1}</strong>`;
     if (mode === 'palette') this.renderPalette();
     else this.renderPiano();
   }
