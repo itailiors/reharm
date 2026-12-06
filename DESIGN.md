@@ -34,5 +34,5 @@ Unchanged from `motion-spec.md`, minus all glow pulses (queued bar uses a dashed
 - Badges: flat enamel pins, one silhouette each (diamond, arch, circle, hexagon, 8-point star, squircle, radio slab, shield), tier colour rim, dark disc, one glyph. SVG sources in `assets/badges/`; the 512 masters and `web/` 132px PNGs are rendered from them.
 - og-image: headline, four bar slots with tier tags.
 
-## Still on v1
-`design/tokens.json`, `brand-bible.md`, `ux-spec.md`, `motion-spec.md` and `design/preview/` describe the old look.
+## Docs
+`design/tokens.css` is the runtime source of truth; `tokens.json`, `brand-bible.md`, `ux-spec.md` and `design/preview/` are on v2 and must be kept in sync with it. `motion-spec.md` keeps v1 timings (unchanged by v2) but still mentions glow pulses; treat the glow lines as removed.
