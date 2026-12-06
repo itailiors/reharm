@@ -8,7 +8,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../../assets/brand/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@85..125,400..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../tokens.css" />
   <style>
     /* =========================================================================
@@ -33,18 +33,7 @@
                   color var(--dur-normal) var(--ease-out);
     }
 
-    /* Subtle hardware matte grain */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image: url('../../assets/icons/grain-overlay.svg');
-      background-repeat: repeat;
-      background-size: 160px 160px;
-      opacity: 0.04;
-      pointer-events: none;
-      z-index: 1;
-    }
+    /* v2 "Pressing plant": flat stock, no grain, glow or bevel */
 
     button {
       font: inherit;
@@ -1949,7 +1938,7 @@
         <div id="panel-palette" style="display:flex; flex-direction:column; gap:8px;">
           <div>
             <div class="palette-section-label">
-              <span>1 · Root Note</span>
+              <span>Root</span>
               <span id="helper-legend-note" style="color:var(--tier-safe-fg);">● Teal = Consonant Helper</span>
             </div>
             <div class="roots-grid" id="roots-grid"></div>
@@ -1957,7 +1946,7 @@
 
           <div>
             <div class="palette-section-label">
-              <span>2 · Chord Quality</span>
+              <span>Quality</span>
               <span class="mono" id="palette-preview-chord">Db7#11</span>
             </div>
             <div class="qualities-grid" id="qualities-grid"></div>
@@ -2292,8 +2281,8 @@ Bass: 🧈 Smooth (3 st avg)
 
       <div class="setting-row">
         <div>
-          <div style="font-size:13px; font-weight:600;">Daylight Theme (Light)</div>
-          <div style="font-size:11px; color:var(--text-muted);">Warm studio newsprint paper vs Midnight obsidian</div>
+          <div style="font-size:13px; font-weight:600;">Celadon theme (light)</div>
+          <div style="font-size:11px; color:var(--text-muted);">Celadon paper vs Bottle green</div>
         </div>
         <button class="switch-pill" id="sw-theme" role="switch" aria-checked="false" aria-label="Toggle Light Theme"></button>
       </div>
