@@ -8,7 +8,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../../assets/brand/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../tokens.css" />
   <style>
     /* =========================================================================
@@ -1832,6 +1832,30 @@
 
     [data-reduced-motion="true"] .playhead-beam {
       display: none;
+    }
+
+    /* ---- v2 "Pressing plant" overrides (see ../../DESIGN.md) ----
+       Flat ink on bottle green: no glow, bevel or beam; rectangles not pills;
+       Archivo (condensed, tabular) for chords and readouts instead of a mono. */
+    .mono, .bar-slot .slot-chord, .bpm-readout, .piano-notes-list {
+      font-family: var(--font-display);
+      font-stretch: 88%;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .playhead-beam {
+      display: none;
+    }
+
+    .bar-slot.is-selected,
+    .bar-slot[data-slot-state="queued"] {
+      box-shadow: none;
+    }
+
+    .bar-slot[data-slot-state="queued"] {
+      border-style: dashed;
+      animation: none;
     }
   </style>
 </head>
